@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>José Henrique – Portfólio T.I.</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap');
+
+:root {
+  --azul:#0ea5e9; --azul-dark:#0369a1; --verde:#10b981;
+  --roxo:#8b5cf6; --bg:#060d1f; --bg2:#0f172a; --bg3:#1e293b;
+  --text:#f1f5f9; --muted:#94a3b8; --border:rgba(255,255,255,0.07);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+body { font-family:'Inter',sans-serif; background:var(--bg); color:var(--text); line-height:1.6; overflow-x:hidden; }
+
+/* ── FUNDO ANIMADO ── */
+body::before {
+  content:'';
+  position:fixed; inset:0; z-index:0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(14,165,233,0.07) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(139,92,246,0.07) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(16,185,129,0.04) 0%, transparent 60%);
+  animation: bgmove 12s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+@keyframes bgmove {
+  0%   { background-position: 20% 20%, 80% 80%, 50% 50%; }
+  100% { background-position: 30% 30%, 70% 70%, 45% 55%; }
+}
+
+/* GRID DE PONTOS */
+body::after {
+  content:'';
+  position:fixed; inset:0; z-index:0;
+  background-image: radial-gradient(rgba(255,255,255,0.03) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events:none;
+}
+
+/* ── NAV ── */
+nav {
+  position:fixed; top:0; width:100%; z-index:100;
+  background:rgba(6,13,31,0.85);
+  backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  padding:.9rem 2rem;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.nav-logo { color:var(--azul); font-weight:700; font-family:'JetBrains Mono',monospace; font-size:15px; }
+.nav-links { display:flex; gap:1.8rem; list-style:none; }
+.nav-links a { color:var(--muted); text-decoration:none; font-size:13px; font-weight:500; transition:color .2s; }
+.nav-links a:hover { color:var(--azul); }
+@media(max-width:600px){ .nav-links{display:none;} }
+
+/* ── HERO ── */
+.hero {
+  min-height:100vh; position:relative; z-index:1;
+  display:flex; align-items:center; justify-content:center;
+  text-align:center; padding:2rem;
+}
+.hero-content { max-width:750px; }
+
+.badge {
+  display:inline-flex; align-items:center; gap:8px;
+  background:rgba(14,165,233,0.1);
+  border:1px solid rgba(14,165,233,0.25);
+  color:var(--azul); padding:7px 18px; border-radius:30px;
+  font-size:12px; font-weight:600; letter-spacing:1.5px;
+  margin-bottom:2rem; font-family:'JetBrains Mono',monospace;
+  animation: fadeDown .8s ease forwards;
+}
+.badge-dot { width:7px; height:7px; background:var(--verde); border-radius:50%; animation:blink 1.5s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+@keyframes fadeDown { from{opacity:0;transform:translateY(-10px)} to{opacity:1;transform:translateY(0)} }
+
+.hero h1 {
+  font-size:clamp(2.2rem,5.5vw,4rem);
+  font-weight:900; line-height:1.05;
+  margin-bottom:1.2rem;
+  animation: fadeUp .9s ease .1s both;
+}
+.hero h1 .nome { color:var(--text); }
+.hero h1 .destaque {
+  color:transparent;
+  background:linear-gradient(135deg, var(--azul), var(--roxo));
+  -webkit-background-clip:text; background-clip:text;
+}
+.hero-sub {
+  font-size:1rem; color:var(--muted);
+  margin-bottom:2.5rem; max-width:520px;
+  margin-left:auto; margin-right:auto;
+  animation: fadeUp .9s ease .2s both;
+}
+.hero-sub span { color:var(--azul); font-weight:600; }
+@keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+.btns { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; animation:fadeUp .9s ease .3s both; }
+.btn {
+  padding:13px 30px; border-radius:12px; font-weight:600; font-size:14px;
+  text-decoration:none; transition:all .25s; border:none; display:inline-flex;
+  align-items:center; gap:8px; cursor:pointer;
+}
+.btn-primary { background:linear-gradient(135deg,var(--azul),var(--azul-dark)); color:#fff; box-shadow:0 4px 20px rgba(14,165,233,0.3); }
+.btn-primary:hover { transform:translateY(-3px); box-shadow:0 8px 30px rgba(14,165,233,0.4); }
+.btn-outline { background:transparent; color:var(--text); border:1.5px solid rgba(255,255,255,0.12); }
+.btn-outline:hover { border-color:var(--azul); color:var(--azul); transform:translateY(-3px); }
+
+/* ── SEÇÕES ── */
+.section-wrap { position:relative; z-index:1; }
+section { padding:90px 2rem; max-width:1020px; margin:0 auto; }
+.section-header { margin-bottom:3rem; }
+.section-eyebrow { color:var(--azul); font-size:11px; letter-spacing:3px; font-weight:700; font-family:'JetBrains Mono',monospace; margin-bottom:.5rem; }
+.section-title { font-size:clamp(1.6rem,3vw,2.2rem); font-weight:800; }
+.section-title span { color:transparent; background:linear-gradient(135deg,var(--azul),var(--roxo)); -webkit-background-clip:text; background-clip:text; }
+.section-sub { color:var(--muted); font-size:.95rem; margin-top:.5rem; }
+.divider { border:none; border-top:1px solid var(--border); margin:0; position:relative; z-index:1; }
+
+/* ── SOBRE ── */
+.sobre-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; }
+@media(max-width:600px){ .sobre-grid{grid-template-columns:1fr;} }
+.sobre-card {
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:16px; padding:1.5rem;
+  transition:border-color .2s, transform .2s;
+}
+.sobre-card:hover { border-color:rgba(14,165,233,0.3); transform:translateY(-3px); }
+.sobre-card h3 { color:var(--azul); font-size:10px; letter-spacing:2px; margin-bottom:.8rem; font-weight:700; }
+.sobre-card p { color:var(--muted); font-size:14px; line-height:1.7; }
+.sobre-card strong { color:var(--text); }
+
+/* ── PROJETOS ── */
+.projeto {
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:20px; padding:2rem; margin-bottom:1.5rem;
+  transition:all .25s;
+}
+.projeto:hover { border-color:rgba(14,165,233,0.35); transform:translateY(-4px); box-shadow:0 12px 40px rgba(0,0,0,0.3); }
+.projeto.verde { border-color:rgba(16,185,129,0.18); }
+.projeto.verde:hover { border-color:rgba(16,185,129,0.5); }
+.pheader { display:flex; align-items:center; gap:1rem; margin-bottom:1rem; }
+.picon { width:54px; height:54px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0; background:rgba(14,165,233,0.1); }
+.picon.verde { background:rgba(16,185,129,0.1); }
+.pheader h3 { font-size:1.1rem; font-weight:700; margin-bottom:3px; }
+.pheader p { color:var(--muted); font-size:12px; }
+.pbadge { display:inline-block; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:600; margin-left:6px; }
+.pbadge.verde { background:rgba(16,185,129,0.12); border:1px solid rgba(16,185,129,0.3); color:var(--verde); }
+.pbadge.roxo  { background:rgba(139,92,246,0.12); border:1px solid rgba(139,92,246,0.3); color:var(--roxo); }
+.pdesc { color:var(--muted); font-size:14px; margin-bottom:1.5rem; line-height:1.75; }
+.tags { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:1.5rem; }
+.tag { background:rgba(14,165,233,0.07); border:1px solid rgba(14,165,233,0.18); color:var(--azul); padding:5px 13px; border-radius:20px; font-size:11px; font-weight:600; font-family:'JetBrains Mono',monospace; }
+.tag.verde { background:rgba(16,185,129,0.07); border-color:rgba(16,185,129,0.18); color:var(--verde); }
+.tag.roxo  { background:rgba(139,92,246,0.07); border-color:rgba(139,92,246,0.18); color:var(--roxo); }
+.features { list-style:none; }
+.features li { color:var(--muted); font-size:14px; padding:7px 0; border-bottom:1px solid var(--border); display:flex; align-items:flex-start; gap:10px; }
+.features li:last-child { border:none; }
+.features li::before { content:"✓"; color:var(--verde); font-weight:700; flex-shrink:0; margin-top:1px; }
+.aviso { border-radius:10px; padding:11px 15px; margin-top:1rem; font-size:13px; }
+.aviso.roxo { background:rgba(139,92,246,0.07); border:1px solid rgba(139,92,246,0.18); color:var(--roxo); }
+.aviso.azul { background:rgba(14,165,233,0.07); border:1px solid rgba(14,165,233,0.18); color:var(--muted); }
+
+/* ── MATÉRIAS HOVER ── */
+.materias-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.2rem; }
+.materia {
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:16px; padding:1.4rem; cursor:default;
+  transition:all .25s; position:relative; overflow:hidden;
+}
+.materia:hover { border-color:rgba(14,165,233,0.5); transform:translateY(-4px); box-shadow:0 10px 30px rgba(0,0,0,0.3); }
+.materia-front { transition:opacity .25s; }
+.materia:hover .materia-front { opacity:0; }
+.materia .icon { font-size:26px; margin-bottom:.6rem; }
+.materia h4 { font-size:14px; font-weight:700; margin-bottom:.2rem; }
+.materia-front p { font-size:12px; color:var(--muted); }
+.materia-hover {
+  position:absolute; inset:0; padding:1.4rem;
+  background:linear-gradient(135deg,rgba(14,165,233,0.15),rgba(139,92,246,0.1));
+  opacity:0; transition:opacity .25s;
+  display:flex; flex-direction:column; justify-content:center;
+}
+.materia:hover .materia-hover { opacity:1; }
+.materia-hover h4 { font-size:13px; font-weight:700; color:var(--azul); margin-bottom:.5rem; }
+.materia-hover ul { list-style:none; }
+.materia-hover ul li { font-size:12px; color:var(--text); padding:2px 0; display:flex; align-items:center; gap:6px; }
+.materia-hover ul li::before { content:"→"; color:var(--azul); font-size:11px; }
+
+/* ── SKILLS ── */
+.skills-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:1.5rem; }
+.skill-card { background:var(--bg2); border:1px solid var(--border); border-radius:16px; padding:1.6rem; }
+.skill-card h3 { color:var(--azul); font-size:10px; letter-spacing:2.5px; margin-bottom:1.2rem; font-weight:700; font-family:'JetBrains Mono',monospace; }
+.skill-item { display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; }
+.skill-item span { font-size:13px; color:var(--text); }
+.skill-bar { width:115px; height:6px; background:var(--bg3); border-radius:3px; overflow:hidden; }
+.skill-fill { height:100%; background:linear-gradient(90deg,var(--azul),var(--roxo)); border-radius:3px; }
+
+/* ── EXPERIÊNCIA ── */
+.exp-card {
+  background:var(--bg2); border:1px solid var(--border);
+  border-left:3px solid var(--azul); border-radius:12px; padding:1.6rem 2rem; margin-bottom:1rem;
+}
+.exp-header { display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:.5rem; margin-bottom:.8rem; }
+.exp-header h3 { font-size:1rem; font-weight:700; }
+.exp-header span { color:var(--azul); font-size:12px; font-weight:600; background:rgba(14,165,233,0.1); padding:4px 10px; border-radius:20px; }
+.exp-company { color:var(--muted); font-size:13px; margin-bottom:.8rem; }
+.exp-card ul { list-style:none; }
+.exp-card ul li { color:var(--muted); font-size:13px; padding:3px 0; padding-left:15px; position:relative; }
+.exp-card ul li::before { content:"→"; position:absolute; left:0; color:var(--azul); }
+
+/* ── EDIÇÃO POR EMAIL ── */
+.edit-section {
+  background:var(--bg2); border:1px solid rgba(14,165,233,0.2);
+  border-radius:16px; padding:1.8rem; margin-top:2rem;
+}
+.edit-section h3 { font-size:15px; font-weight:700; margin-bottom:.5rem; }
+.edit-section p { color:var(--muted); font-size:13px; margin-bottom:1.2rem; line-height:1.6; }
+.edit-form { display:flex; flex-direction:column; gap:10px; max-width:480px; }
+.edit-input {
+  background:var(--bg3); border:1px solid var(--border); border-radius:10px;
+  padding:10px 14px; color:var(--text); font-size:14px; font-family:'Inter',sans-serif;
+  outline:none; transition:border-color .2s;
+}
+.edit-input:focus { border-color:var(--azul); }
+.edit-status { font-size:13px; margin-top:.5rem; display:none; }
+.edit-status.ok { color:var(--verde); display:block; }
+.edit-status.erro { color:#f87171; display:block; }
+
+/* ── CONTATO ── */
+.contato-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1rem; }
+.contato-item {
+  background:var(--bg2); border:1px solid var(--border);
+  border-radius:14px; padding:1.2rem 1.5rem; text-decoration:none;
+  color:var(--text); display:flex; align-items:center; gap:1rem; transition:all .2s;
+}
+.contato-item:hover { border-color:var(--azul); transform:translateY(-2px); }
+.contato-icon { font-size:24px; }
+.contato-item h4 { font-size:10px; color:var(--muted); margin-bottom:2px; letter-spacing:1.5px; }
+.contato-item p { font-size:14px; font-weight:600; }
+
+footer { text-align:center; padding:2rem; color:var(--muted); font-size:13px; border-top:1px solid var(--border); position:relative; z-index:1; }
+
+/* ── MODO EDIÇÃO ── */
+[contenteditable="true"] {
+  outline:2px dashed var(--azul) !important;
+  border-radius:4px;
+  cursor:text;
+}
+.edit-bar {
+  display:none; position:fixed; bottom:1.5rem; left:50%; transform:translateX(-50%);
+  background:var(--bg2); border:1px solid rgba(14,165,233,0.4);
+  border-radius:30px; padding:10px 20px; z-index:200;
+  gap:12px; align-items:center; box-shadow:0 8px 30px rgba(0,0,0,0.4);
+}
+.edit-bar.visible { display:flex; }
+.edit-bar span { font-size:13px; color:var(--muted); }
+.edit-bar .btn-salvar {
+  background:var(--verde); color:#fff; border:none; padding:7px 18px;
+  border-radius:20px; font-size:13px; font-weight:700; cursor:pointer;
+}
+.edit-bar .btn-cancelar {
+  background:transparent; color:var(--muted); border:1px solid var(--border);
+  padding:7px 18px; border-radius:20px; font-size:13px; cursor:pointer;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">&lt;JH /&gt;</span>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#formacao">Formação</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experiencia">Experiência</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero section-wrap">
+  <div class="hero-content">
+    <div class="badge"><span class="badge-dot"></span> DISPONÍVEL · FOCO EM T.I.</div>
+    <h1>
+      <span class="nome">José Henrique<br></span>
+      <span class="destaque">Constantino de Brito</span>
+    </h1>
+    <p class="hero-sub">
+      Estudante de <span>ADS</span> · Redes · Banco de Dados · No-Code/Low-Code<br>
+      Buscando minha primeira oportunidade em <span>Tecnologia da Informação</span>
+    </p>
+    <div class="btns">
+      <a href="https://github.com/Josehrqc01" target="_blank" class="btn btn-primary">🐙 GitHub</a>
+      <a href="#contato" class="btn btn-outline">📩 Contato</a>
+    </div>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<div class="section-wrap"><hr class="divider"></div>
+<section id="sobre" class="section-wrap">
+  <div class="section-header">
+    <p class="section-eyebrow">SOBRE MIM</p>
+    <h2 class="section-title">Quem sou e o que <span>busco</span></h2>
+    <p class="section-sub">Estudante, curioso e apaixonado por tecnologia</p>
+  </div>
+  <div class="sobre-grid">
+    <div class="sobre-card">
+      <h3>🎓 FORMAÇÃO</h3>
+      <p>Cursando Tecnólogo em ADS no SENAC – Cascavel/PR (2026). Técnico em Administração formado em 2024.</p>
+    </div>
+    <div class="sobre-card">
+      <h3>🎯 OBJETIVO</h3>
+      <p>Busco oportunidade na área de <strong>Tecnologia da Informação</strong> para iniciar minha carreira, aplicar meus conhecimentos e crescer profissionalmente.</p>
+    </div>
+    <div class="sobre-card">
+      <h3>♿ PROJETO ACADÊMICO</h3>
+      <p>Participante do Projeto Integrador do SENAC focado em acessibilidade — apresentado no Fichton. Ideia do grupo do irmão que passou para etapa regional.</p>
+    </div>
+    <div class="sobre-card">
+      <h3>📍 DISPONIBILIDADE</h3>
+      <p>Cascavel – PR. Disponível para trabalho presencial, híbrido ou remoto. Inglês intermediário (leitura e escrita).</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROJETOS -->
+<div class="section-wrap"><hr class="divider"></div>
+<section id="projetos" class="section-wrap">
+  <div class="section-header">
+    <p class="section-eyebrow">PROJETOS</p>
+    <h2 class="section-title">O que já <span>construí</span></h2>
+    <p class="section-sub">Projetos práticos e acadêmicos de 2026</p>
+  </div>
+
+  <div class="projeto verde">
+    <div class="pheader">
+      <div class="picon verde">♿</div>
+      <div>
+        <h3>Acessibilidade Visual <span class="pbadge verde">Projeto Integrador</span></h3>
+        <p>SENAC Cascavel · Fichton · 2026</p>
+      </div>
+    </div>
+    <p class="pdesc">Participação em projeto acadêmico de acessibilidade para pessoas com deficiência visual. A ideia original veio do grupo do irmão do autor — apresentada em outro evento onde passou para a etapa regional — sendo adaptada pelo grupo para o Fichton do SENAC. O grupo está desenvolvendo melhorias e novas funcionalidades para a apresentação.</p>
+    <div class="tags">
+      <span class="tag verde">Acessibilidade</span>
+      <span class="tag verde">QR Code</span>
+      <span class="tag roxo">Tecnologia Assistiva</span>
+      <span class="tag">UX/Design</span>
+      <span class="tag">Trabalho em equipe</span>
+    </div>
+    <ul class="features">
+      <li>QR Code nas etiquetas informando cor, tamanho e tecido por áudio</li>
+      <li>Foco em autonomia para pessoas com deficiência visual</li>
+      <li>Apresentado no evento Fichton do SENAC Cascavel (2026)</li>
+      <li>Grupo desenvolvendo melhorias e novas funcionalidades</li>
+    </ul>
+    <div class="aviso azul">ℹ️ Participante do grupo — ideia original do grupo do irmão, adaptada para o Fichton.</div>
+  </div>
+
+  <div class="projeto">
+    <div class="pheader">
+      <div class="picon">💰</div>
+      <div>
+        <h3>FinançasFácil <span class="pbadge roxo">Aux. IA</span></h3>
+        <p>Projeto pessoal · 2026 · github.com/Josehrqc01</p>
+      </div>
+    </div>
+    <p class="pdesc">Aplicativo mobile de gestão financeira pessoal para Android. Idealizado e gerenciado pelo autor, desenvolvido com auxílio de Inteligência Artificial. Demonstra capacidade de ideação, definição de requisitos, testes e uso de ferramentas modernas de IA no desenvolvimento.</p>
+    <div class="tags">
+      <span class="tag">React Native</span>
+      <span class="tag">Expo</span>
+      <span class="tag">Android</span>
+      <span class="tag roxo">IA assistida</span>
+    </div>
+    <ul class="features">
+      <li>Calculadora de salário por dia ou fixo mensal</li>
+      <li>Controle de receitas e despesas com categorias e filtros por mês</li>
+      <li>Gestão de dívidas parceladas com marcação de parcelas pagas</li>
+      <li>Metas financeiras com barra de progresso</li>
+      <li>Sobra mensal calculada automaticamente · Modo escuro e claro</li>
+    </ul>
+    <div class="aviso roxo">🤖 Desenvolvido com auxílio de IA — autor responsável pela idealização, requisitos, testes e gestão do produto.</div>
+    <br>
+    <a href="https://github.com/Josehrqc01" target="_blank" class="btn btn-primary" style="font-size:13px;padding:10px 22px;">🐙 Ver no GitHub</a>
+  </div>
+</section>
+
+<!-- FORMAÇÃO -->
+<div class="section-wrap"><hr class="divider"></div>
+<section id="formacao" class="section-wrap">
+  <div class="section-header">
+    <p class="section-eyebrow">FORMAÇÃO</p>
+    <h2 class="section-title">O que estou <span>aprendendo</span></h2>
+    <p class="section-sub">Passe o mouse sobre cada matéria para ver os detalhes</p>
+  </div>
+  <div class="materias-grid">
+
+    <div class="materia">
+      <div class="materia-front">
+        <div class="icon">🔌</div>
+        <h4>Redes de Computadores</h4>
+        <p>Infraestrutura e conectividade</p>
+      </div>
+      <div class="materia-hover">
+        <h4>Redes de Computadores</h4>
+        <ul>
+          <li>Montagem e crimpagem de cabos</li>
+          <li>Configuração de switches</li>
+          <li>Conceitos de redes LAN/WAN</li>
+          <li>Topologias e protocolos</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="materia">
+      <div class="materia-front">
+        <div class="icon">💻</div>
+        <h4>Fundamentos da Computação</h4>
+        <p>Base de hardware e software</p>
+      </div>
+      <div class="materia-hover">
+        <h4>Fundamentos da Computação</h4>
+        <ul>
+          <li>Arquitetura de computadores</li>
+          <li>Sistemas operacionais</li>
+          <li>Componentes de hardware</li>
+          <li>Software e suas categorias</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="materia">
+      <div class="materia-front">
+        <div class="icon">🧠</div>
+        <h4>Lógica Computacional</h4>
+        <p>Raciocínio e fundamentos</p>
+      </div>
+      <div class="materia-hover">
+        <h4>Lógica Computacional</h4>
+        <ul>
+          <li>Lógica proposicional</li>
+          <li>Operadores lógicos</li>
+          <li>Tabelas verdade</li>
+          <li>Fundamentos de programação</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="materia">
+      <div class="materia-front">
+        <div class="icon">🗄️</div>
+        <h4>Banco de Dados</h4>
+        <p>Modelagem e estrutura de dados</p>
+      </div>
+      <div class="materia-hover">
+        <h4>Fundamentos de BD</h4>
+        <ul>
+          <li>Modelagem de dados</li>
+          <li>Relacionamentos entre tabelas</li>
+          <li>Conceitos de SQL</li>
+          <li>Sistemas gerenciadores de BD</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="materia">
+      <div class="materia-front">
+        <div class="icon">🎨</div>
+        <h4>Design de Interações</h4>
+        <p>UX e usabilidade</p>
+      </div>
+      <div class="materia-hover">
+        <h4>Design de Interações</h4>
+        <ul>
+          <li>Princípios de UX/UI</li>
+          <li>Prototipação de interfaces</li>
+          <li>Usabilidade e acessibilidade</li>
+          <li>Experiência do usuário</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="materia">
+      <div class="materia-front">
+        <div class="icon">⚙️</div>
+        <h4>Algoritmos</h4>
+        <p>Lógica e estruturas</p>
+      </div>
+      <div class="materia-hover">
+        <h4>Algoritmos</h4>
+        <ul>
+          <li>Estruturas de controle</li>
+          <li>Fluxogramas e pseudocódigo</li>
+          <li>Condicionais e laços</li>
+          <li>Resolução de problemas</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="materia">
+      <div class="materia-front">
+        <div class="icon">🧩</div>
+        <h4>No-Code / Low-Code</h4>
+        <p>Desenvolvimento sem código</p>
+      </div>
+      <div class="materia-hover">
+        <h4>No-Code / Low-Code</h4>
+        <ul>
+          <li>Plataformas no-code</li>
+          <li>Automação de processos</li>
+          <li>Criação de apps sem programar</li>
+          <li>Ferramentas de produtividade</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="materia">
+      <div class="materia-front">
+        <div class="icon">🚀</div>
+        <h4>Projeto Integrador</h4>
+        <p>Projeto real de acessibilidade</p>
+      </div>
+      <div class="materia-hover">
+        <h4>Projeto Integrador</h4>
+        <ul>
+          <li>Projeto de acessibilidade visual</li>
+          <li>Apresentação no Fichton</li>
+          <li>Trabalho em equipe real</li>
+          <li>Metodologia de projetos</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Edição por email -->
+  <div class="edit-section" style="margin-top:2.5rem;">
+    <h3>✏️ Quer editar este portfólio?</h3>
+    <p>Digite seu e-mail para verificar se você tem permissão para editar o conteúdo desta página. Apenas o proprietário tem acesso à edição.</p>
+    <div class="edit-form">
+      <input type="email" class="edit-input" id="emailInput" placeholder="Digite seu e-mail...">
+      <button class="btn btn-primary" onclick="verificarEmail()" style="font-size:13px;padding:10px 20px;max-width:180px;">Verificar acesso</button>
+      <span class="edit-status" id="editStatus"></span>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div class="section-wrap"><hr class="divider"></div>
+<section id="skills" class="section-wrap">
+  <div class="section-header">
+    <p class="section-eyebrow">HABILIDADES</p>
+    <h2 class="section-title">Minhas <span>skills</span></h2>
+    <p class="section-sub">Tecnologias e ferramentas que utilizo</p>
+  </div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <h3>TI & INFRAESTRUTURA</h3>
+      <div class="skill-item"><span>Redes de Computadores</span><div class="skill-bar"><div class="skill-fill" style="width:55%"></div></div></div>
+      <div class="skill-item"><span>Banco de Dados</span><div class="skill-bar"><div class="skill-fill" style="width:50%"></div></div></div>
+      <div class="skill-item"><span>No-Code / Low-Code</span><div class="skill-bar"><div class="skill-fill" style="width:55%"></div></div></div>
+      <div class="skill-item"><span>Suporte Técnico</span><div class="skill-bar"><div class="skill-fill" style="width:50%"></div></div></div>
+      <div class="skill-item"><span>Instalação de Softwares</span><div class="skill-bar"><div class="skill-fill" style="width:65%"></div></div></div>
+    </div>
+    <div class="skill-card">
+      <h3>INFORMÁTICA & OFFICE</h3>
+      <div class="skill-item"><span>Sistemas Administrativos</span><div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div></div>
+      <div class="skill-item"><span>Microsoft Excel</span><div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div></div>
+      <div class="skill-item"><span>Word / PowerPoint</span><div class="skill-bar"><div class="skill-fill" style="width:70%"></div></div></div>
+      <div class="skill-item"><span>Google Workspace</span><div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div></div>
+      <div class="skill-item"><span>E-mail Corporativo</span><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+      <div class="skill-item"><span>Ferramentas de IA</span><div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div></div>
+    </div>
+    <div class="skill-card">
+      <h3>SOFT SKILLS</h3>
+      <div class="skill-item"><span>Comunicação</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      <div class="skill-item"><span>Trabalho em equipe</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+      <div class="skill-item"><span>Proatividade</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      <div class="skill-item"><span>Organização</span><div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div></div>
+      <div class="skill-item"><span>Aprendizado rápido</span><div class="skill-bar"><div class="skill-fill" style="width:90%"></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIÊNCIA -->
+<div class="section-wrap"><hr class="divider"></div>
+<section id="experiencia" class="section-wrap">
+  <div class="section-header">
+    <p class="section-eyebrow">EXPERIÊNCIA</p>
+    <h2 class="section-title">Minha <span>trajetória</span></h2>
+    <p class="section-sub">Experiência profissional até aqui</p>
+  </div>
+  <div class="exp-card">
+    <div class="exp-header">
+      <h3>Estagiário Administrativo</h3>
+      <span>Mai 2024 – Dez 2024</span>
+    </div>
+    <p class="exp-company">🏥 UBS Palmeiras – Cascavel, PR</p>
+    <ul>
+      <li>Atendimento ao público presencial e telefônico</li>
+      <li>Agendamento e organização de consultas em sistema digital</li>
+      <li>Gestão e envio de e-mails institucionais</li>
+      <li>Organização e arquivamento de documentos administrativos</li>
+      <li>Controle e gestão de almoxarifado e materiais</li>
+      <li>Apoio às rotinas administrativas e processos internos</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<div class="section-wrap"><hr class="divider"></div>
+<section id="contato" class="section-wrap">
+  <div class="section-header">
+    <p class="section-eyebrow">CONTATO</p>
+    <h2 class="section-title">Vamos <span>conversar</span>?</h2>
+    <p class="section-sub">Aberto a oportunidades em T.I. — entre em contato!</p>
+  </div>
+  <div class="contato-grid">
+    <a href="tel:+5545998616491" class="contato-item"><span class="contato-icon">📱</span><div><h4>TELEFONE</h4><p>(45) 99861-6491</p></div></a>
+    <a href="/cdn-cgi/l/email-protection#553f3a26303d272436153238343c397b363a38" class="contato-item"><span class="contato-icon">📧</span><div><h4>E-MAIL</h4><p><span class="__cf_email__" data-cfemail="462c2935232e34372506212b272f2a6825292b">[email&#160;protected]</span></p></div></a>
+    <a href="https://github.com/Josehrqc01" target="_blank" class="contato-item"><span class="contato-icon">🐙</span><div><h4>GITHUB</h4><p>github.com/Josehrqc01</p></div></a>
+    <div class="contato-item"><span class="contato-icon">📍</span><div><h4>LOCALIZAÇÃO</h4><p>Cascavel – PR</p></div></div>
+  </div>
+</section>
+
+<footer class="section-wrap">
+  <p>José Henrique Constantino de Brito · Cascavel – PR · 2026</p>
+</footer>
+
+<!-- Barra de edição -->
+<div class="edit-bar" id="editBar">
+  <span>✏️ Modo edição ativo</span>
+  <button class="btn-salvar" onclick="salvarEdicao()">💾 Salvar</button>
+  <button class="btn-cancelar" onclick="cancelarEdicao()">✕ Cancelar</button>
+</div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const EMAIL_DONO = "icezinnffofc@gmail.com";
+const ELEMENTOS_EDITAVEIS = [
+  ".hero h1 .nome", ".hero-sub", ".sobre-card p",
+  ".pdesc", ".exp-company", ".exp-card ul li",
+  ".contato-item p", ".section-sub"
+];
+let backups = {};
+let modoEdicao = false;
+
+function verificarEmail() {
+  const input = document.getElementById("emailInput");
+  const status = document.getElementById("editStatus");
+  const email = input.value.trim().toLowerCase();
+
+  if (!email) {
+    status.textContent = "⚠️ Digite um e-mail.";
+    status.className = "edit-status erro";
+    return;
+  }
+
+  if (email === EMAIL_DONO.toLowerCase()) {
+    status.textContent = "✅ Acesso liberado! Modo edição ativado.";
+    status.className = "edit-status ok";
+    ativarEdicao();
+  } else {
+    status.textContent = "❌ Você não tem permissão para editar este portfólio.";
+    status.className = "edit-status erro";
+  }
+}
+
+function ativarEdicao() {
+  modoEdicao = true;
+  ELEMENTOS_EDITAVEIS.forEach(sel => {
+    document.querySelectorAll(sel).forEach(el => {
+      backups[el] = el.innerHTML;
+      el.contentEditable = "true";
+    });
+  });
+  document.getElementById("editBar").classList.add("visible");
+}
+
+function salvarEdicao() {
+  ELEMENTOS_EDITAVEIS.forEach(sel => {
+    document.querySelectorAll(sel).forEach(el => {
+      el.contentEditable = "false";
+    });
+  });
+  document.getElementById("editBar").classList.remove("visible");
+  modoEdicao = false;
+  alert("✅ Alterações salvas! (Lembre de exportar/salvar o HTML atualizado.)");
+}
+
+function cancelarEdicao() {
+  ELEMENTOS_EDITAVEIS.forEach(sel => {
+    document.querySelectorAll(sel).forEach(el => {
+      if (backups[el]) el.innerHTML = backups[el];
+      el.contentEditable = "false";
+    });
+  });
+  document.getElementById("editBar").classList.remove("visible");
+  document.getElementById("editStatus").textContent = "";
+  document.getElementById("editS
